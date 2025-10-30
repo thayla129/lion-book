@@ -1,0 +1,147 @@
+/* Estilos específicos para a página de cadastro */
+
+.login-container h1 {
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    color: #666;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Estilo para a barra de força da senha */
+.password-strength {
+    margin-top: 10px;
+}
+
+.strength-bar {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.strength-segment {
+    height: 4px;
+    flex: 1;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.strength-text {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Cores para a força da senha */
+.strength-segment[data-strength="fraca"].active {
+    background-color: #ff4444;
+}
+
+.strength-segment[data-strength="media"].active {
+    background-color: #ffbb33;
+}
+
+.strength-segment[data-strength="forte"].active {
+    background-color: #00C851;
+}
+
+/* Estilo para os termos de uso */
+.terms {
+    margin: 20px 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    position: relative;
+    padding-left: 30px;
+    user-select: none;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #e0e0e0;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Mensagem de erro */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+    min-height: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+    .login-container h1 {
+        font-size: 1.8rem;
+    }
+    
+    .login-container p {
+        font-size: 0.9rem;
+    }
+    
+    .terms {
+        font-size: 0.8rem;
+    }
+}

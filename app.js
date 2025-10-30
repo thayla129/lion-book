@@ -35,14 +35,21 @@ const bodyParserJSON = bodyParser.json()
 
 const app = express()
 
+// Configuração para servir arquivos estáticos da pasta public
+app.use(express.static('public'))
+
+// Rota para a página inicial
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/public/login.html');
+});
 
 app.use((request, response, next)=>{
     response.header('Access-Control-Allow-Origin', '*')
-    response.header('Access-Control-Allow-Methods', 'GET, POST,PUT DELETE, OPTIONS')
+    response.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+    response.header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
 
     app.use(cors())
     next()
-
 })
 
 // ========== ROTAS PARA LIVROS ==========
@@ -129,6 +136,15 @@ app.post('/v1/lionbook/movimentacao', cors(), bodyParserJSON, async function (re
     response.status(result.status_code)
     response.json(result)
 })
+
+// Configuração da porta do servidor
+const PORT = process.env.PORT || 3000;
+
+// Iniciar o servidor
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log(`Para acessar o sistema, abra no navegador: http://localhost:${PORT}`);
+});
 
 app.get('/v1/lionbook/movimentacoes', cors(), async function (request, response) {
     let result = await controllerMovimentacao.listarMovimentacoes()

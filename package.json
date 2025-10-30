@@ -1,9 +1,25 @@
 {
+  "name": "lionbook",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de biblioteca Lion Book",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev"
+  },
   "dependencies": {
     "@prisma/client": "^6.4.0",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",
     "express": "^4.21.2",
     "prisma": "^6.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   }
 }
